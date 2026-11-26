@@ -1,0 +1,22 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "Файл"
+    BEGIN
+        MENUITEM "Вихід",        IDM_EXIT
+    END
+    POPUP "Об'єкти"
+    BEGIN
+        MENUITEM "Крапка",       IDM_POINT
+        MENUITEM "Лінія",        IDM_LINE
+        MENUITEM "Прямокутник",  IDM_RECTANGLE
+        MENUITEM "Еліпс",        IDM_ELLIPSE
+    END
+    POPUP "Довідка"
+    BEGIN
+        MENUITEM "Про програму", IDM_ABOUT
+    END
+END
