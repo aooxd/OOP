@@ -1,3 +1,4 @@
+#define NOMINMAX
 #include "Shape.h"
 #include <algorithm>
 #include <cstdlib>
