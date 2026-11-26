@@ -63,6 +63,6 @@ void EllipseShape::Show(HDC hdc) const {
 }
 
 void EllipseShape::Trace(HDC hdc) const {
-    Ellipse(hdc, std::min(x1, x2), std::min(y1, y2),
-                 std::max(x1, x2), std::max(y1, y2));
+    Ellipse(hdc, (std::min)(x1, x2), (std::min)(y1, y2),
+                 (std::max)(x1, x2), (std::max)(y1, y2));
 }
