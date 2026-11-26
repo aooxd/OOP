@@ -20,3 +20,4 @@ BEGIN
         MENUITEM "Про програму", IDM_ABOUT
     END
 END
+
