@@ -30,7 +30,7 @@ void MyEditor::DrawTrace(HDC hdc) const {
     HGDIOBJ oldPen   = SelectObject(hdc, pen);
     HGDIOBJ oldBrush = SelectObject(hdc, GetStockObject(NULL_BRUSH));
 
-    pdraft->Trace(hdc);                    // поліморфний виклик
+    pdraft->Trace(hdc);                    
 
     SelectObject(hdc, oldBrush);
     SelectObject(hdc, oldPen);
