@@ -1,8 +1,9 @@
-﻿#include "Cell.h"
+#include "Cell.h"
 #include "FormulaParser.h"
 #include <sstream>
 #include <iomanip>
 #include <stdexcept>
+#include <cctype>
 
 std::string formatNumber(double v, int precision) {
     std::ostringstream out;
@@ -52,4 +53,29 @@ double FormulaCell::value() const {
         evaluating = false;
         throw;
     }
+}
+
+void FormulaCell::moveRows(int delta) {
+    std::string result;
+    size_t i = 0;
+    while (i < expression.size()) {
+        if (std::isalpha((unsigned char)expression[i])) {
+            size_t start = i;
+            while (i < expression.size() && std::isalpha((unsigned char)expression[i])) i++;
+            std::string letters = expression.substr(start, i - start);
+            size_t digitsStart = i;
+            while (i < expression.size() && std::isdigit((unsigned char)expression[i])) i++;
+            if (i > digitsStart) {
+                int row = std::stoi(expression.substr(digitsStart, i - digitsStart)) + delta;
+                if (row < 1) row = 1;
+                result += letters + std::to_string(row);
+            } else {
+                result += letters;
+            }
+        } else {
+            result += expression[i];
+            i++;
+        }
+    }
+    expression = result;
 }

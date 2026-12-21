@@ -1,4 +1,4 @@
-﻿#include "TableProcessor.h"
+#include "TableProcessor.h"
 #include <stdexcept>
 
 namespace {
@@ -32,12 +32,14 @@ namespace {
 
 TableProcessor::TableProcessor(Table& t) : table(t) {}
 
-void TableProcessor::sortByColumn(int col, bool ascending, bool hasHeader) {
-    int start = hasHeader ? 1 : 0;
-    int n = table.getRows();
-    for (int i = start; i < n - 1; i++) {
+void TableProcessor::sortByColumn(int col, bool ascending, int firstRow, int lastRow) {
+    if (firstRow < 0 || lastRow >= table.getRows() || firstRow > lastRow) {
+        throw std::runtime_error("bad row range");
+    }
+    table.getCell(firstRow, col);
+    for (int i = firstRow; i < lastRow; i++) {
         int best = i;
-        for (int j = i + 1; j < n; j++) {
+        for (int j = i + 1; j <= lastRow; j++) {
             SortKey kj = makeKey(table.getCell(j, col));
             SortKey kb = makeKey(table.getCell(best, col));
             bool better = ascending ? lessKey(kj, kb) : lessKey(kb, kj);

@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include <vector>
 #include <memory>
 #include <string>
@@ -13,18 +13,18 @@ private:
     void checkIndex(int r, int c) const;
 public:
     Table(int r = 5, int c = 5);
-    Table(const Table&) = delete;            
-    Table& operator=(const Table&) = delete;  
+    Table(const Table&) = delete;
+    Table& operator=(const Table&) = delete;
 
-    static std::string columnName(int c);                        
-    static bool parseAddress(const std::string& s, int& r, int& c); 
+    static std::string columnName(int c);
+    static bool parseAddress(const std::string& s, int& r, int& c);
     static bool parseNumber(const std::string& s, double& out);
     static std::string trim(const std::string& s);
 
     int getRows() const;
     int getCols() const;
 
-    void resize(int r, int c);  
+    void resize(int r, int c);
     void setCell(int r, int c, const std::string& input);
     const Cell& getCell(int r, int c) const;
     double getNumber(int r, int c) const;

@@ -1,4 +1,4 @@
-﻿#include "Application.h"
+#include "Application.h"
 #include "TableProcessor.h"
 #include "FileManager.h"
 #include <iostream>
@@ -82,6 +82,9 @@ void Application::editCell() {
     std::string addr = Table::trim(readLine("Cell address (e.g. B3): "));
     int r, c;
     if (!Table::parseAddress(addr, r, c)) throw std::runtime_error("bad cell address");
+    if (r >= table.getRows() || c >= table.getCols()) {
+        throw std::runtime_error("cell is outside the table (add rows/columns first)");
+    }
     std::string value = readLine("Value (number, text, or formula like =A1+B2): ");
     table.setCell(r, c, value);
 }
@@ -89,10 +92,15 @@ void Application::editCell() {
 void Application::sortTable() {
     int col = readColumn();
     bool asc = askYesNo("Ascending order?");
-    bool header = askYesNo("Is the first row a header?");
+    int first = readInt("First row to sort: ");
+    int last = readInt("Last row to sort: ");
+    if (first < 1 || last > table.getRows() || first > last) {
+        throw std::runtime_error("bad row range");
+    }
     TableProcessor processor(table);
-    processor.sortByColumn(col, asc, header);
-    std::cout << "Sorted. (Note: formulas are not adjusted after moving rows.)\n";
+    processor.sortByColumn(col, asc, first - 1, last - 1);
+    std::cout << "Sorted rows " << first << "-" << last
+              << " (row references in moved formulas were shifted).\n";
 }
 
 void Application::filterTable() {
@@ -158,7 +166,7 @@ void Application::run() {
         try {
             choice = readInt("Your choice: ");
         } catch (const std::exception&) {
-            return;   
+            return;
         }
         if (choice == 0) break;
 

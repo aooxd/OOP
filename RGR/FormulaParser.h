@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include <string>
 
 class Table;
@@ -6,16 +6,16 @@ class Table;
 class FormulaParser {
 private:
     const Table& table;
-    std::string text;   
-    size_t pos;         
+    std::string text;
+    size_t pos;
 
     void skipSpaces();
     void expect(char ch);
     std::string readToken();
 
-    double parseExpression();   
-    double parseTerm();        
-    double parseFactor();      
+    double parseExpression();
+    double parseTerm();
+    double parseFactor();
     double parseNumber();
     double parseNameOrCell();
     double parseFunction(const std::string& name);

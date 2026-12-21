@@ -1,4 +1,4 @@
-﻿#include "Table.h"
+#include "Table.h"
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
@@ -153,7 +153,12 @@ void Table::removeColumn(int c) {
 void Table::swapRows(int a, int b) {
     checkIndex(a, 0);
     checkIndex(b, 0);
+    if (a == b) return;
     std::swap(cells[a], cells[b]);
+    for (int c = 0; c < cols; c++) {
+        cells[a][c]->moveRows(a - b);
+        cells[b][c]->moveRows(b - a);
+    }
 }
 
 void Table::print() const {
@@ -172,7 +177,7 @@ void Table::printRows(const std::vector<int>& rowList) const {
 
     for (size_t k = 0; k < rowList.size(); k++) {
         int r = rowList[k];
-        std::cout << std::setw(4) << (r + 1);
+        std::cout << std::right << std::setw(4) << (r + 1);
         for (int c = 0; c < cols; c++) {
             const Cell& cell = getCell(r, c);
             std::string s = cell.display();

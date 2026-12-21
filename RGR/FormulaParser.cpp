@@ -1,4 +1,4 @@
-﻿#include "FormulaParser.h"
+#include "FormulaParser.h"
 #include "Table.h"
 #include <cctype>
 #include <stdexcept>

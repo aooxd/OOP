@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include <vector>
 #include <string>
 #include "Table.h"
@@ -17,7 +17,7 @@ private:
 public:
     TableProcessor(Table& t);
 
-    void sortByColumn(int col, bool ascending, bool hasHeader);
+    void sortByColumn(int col, bool ascending, int firstRow, int lastRow);
 
     std::vector<int> filter(int col, const std::string& op,
                             const std::string& value, bool hasHeader) const;
