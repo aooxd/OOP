@@ -1,24 +1,10 @@
-РГР, варіант 2 - програма обробки табличних даних (C++, консоль)
+РГР, варіант 2 - програма обробки табличних даних (WinAPI, C++)
 
-Visual Studio: File > New > Project > Empty Project (C++), додати всі .h і .cpp, Ctrl+F5.
+Файли: main.cpp, MyTable.h/.cpp (клас MyTableClass), FileDialog.h/.cpp, resource.h
+Приклад даних: mytable.txt (Delimited ASCII: стовпці розділені табуляцією, перший рядок - назви стовпців)
 
-Формули: =A1+B2*3, =(A1+A2)/2, =SUM(A1:A5), =AVG(...), =MIN(...), =MAX(...), =COUNT(...)
+Компіляція (MSYS2 UCRT64 або w64devkit):
+  g++ -std=c++17 -municode -mwindows -static -o MyTableApp.exe main.cpp MyTable.cpp FileDialog.cpp -lcomctl32 -lcomdlg32 -lgdi32 -luser32
 
-#include-ієрархія (для пункту 5 звіту):
-  main.cpp          -> Application.h
-  Application.h     -> Table.h
-  Application.cpp   -> Application.h, TableProcessor.h, FileManager.h
-  TableProcessor.h  -> Table.h
-  FileManager.h     -> Table.h
-  Table.h           -> Cell.h
-  Table.cpp         -> Table.h
-  Cell.cpp          -> Cell.h, FormulaParser.h
-  FormulaParser.cpp -> FormulaParser.h, Table.h
-
-Класи (для пункту 6 звіту):
-  Cell (абстрактний) <|-- TextCell, NumberCell, FormulaCell
-  Table *-- Cell (композиція, unique_ptr)
-  FormulaCell --> Table (посилання на власника)
-  FormulaParser --> Table (залежність)
-  TableProcessor --> Table; FileManager --> Table
-  Application *-- Table; Application ..> TableProcessor, FileManager
+Visual Studio: порожній проєкт C++, додати всі .h і .cpp, Ctrl+F5 (бібліотеки підключаються через #pragma comment).
+Запуск: MyTableApp.exe  (або  MyTableApp.exe mytable.txt  - відкрити файл одразу)
